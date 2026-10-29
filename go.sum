@@ -1,6 +1,6 @@
-github.com/issue9/assert/v5 v5.0.0 h1:Wii6hVeJGtYJwFzfvMbz6pxESV2pg2URvwkWoR0xSec=
-github.com/issue9/assert/v5 v5.0.0/go.mod h1:JqsxtACdhRx1QhpUzH/kweZQe3bmCNvYVJPgu0qDrM0=
-github.com/issue9/errwrap v0.4.0 h1:tU2s1vsH6L+1oSWhsHt7oH+8pxEmyOw4lqB/lylKOPQ=
-github.com/issue9/errwrap v0.4.0/go.mod h1:L3dqdeTN+L/Uv9VW/QPsQLq61/xsnM4yZ1taj/gAxXE=
-golang.org/x/sys v0.48.0 h1:bbX/i/6MgT9BVLM9RT1thmxL04yeTAhbEz4SyadbXoo=
-golang.org/x/sys v0.48.0/go.mod h1:hNLxWAXmnKAxqDtdwIYC4bM9oQPEecfsnNMuSxOs3og=
+github.com/issue9/assert/v6 v6.0.0 h1:3VlVjQcu4J/xij6g9qjyLH4rX3TiK9Mc0qNEN/9E7L0=
+github.com/issue9/assert/v6 v6.0.0/go.mod h1:DQzNg34S8ymyEVzHtPpujoKJBLiyWLUhiWZ5PafcwFc=
+github.com/issue9/errwrap v0.4.1 h1:z4BMixLseBpqOkpzou9ki7aMuyiwwHBRChUsb8Le1Lo=
+github.com/issue9/errwrap v0.4.1/go.mod h1:Dr0+tEAkhN9hd2s73eKwLwfXG6Geve9fKSwW1pceL6Q=
+golang.org/x/sys v0.49.0 h1:XbzkgYJHdqh/8m2Uu0W/dQv8nktxx4BFHp1M0gROTXA=
+golang.org/x/sys v0.49.0/go.mod h1:hNLxWAXmnKAxqDtdwIYC4bM9oQPEecfsnNMuSxOs3og=

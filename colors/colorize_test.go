@@ -10,7 +10,7 @@ import (
 	"os"
 	"testing"
 
-	"github.com/issue9/assert/v5"
+	"github.com/issue9/assert/v6"
 )
 
 func TestColorize_Color(t *testing.T) {

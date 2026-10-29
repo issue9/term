@@ -28,7 +28,7 @@ colors.Fprint(file, colors.Normal, colors.Red, colors.Blue, "colors")
 安装
 ----
 
-```shell
+```bash
 go get github.com/issue9/term/v3
 ```
 

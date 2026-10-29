@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2014-2024 caixw
+// SPDX-FileCopyrightText: 2014-2026 caixw
 //
 // SPDX-License-Identifier: MIT
 
@@ -7,6 +7,7 @@ package ansi
 import (
 	"fmt"
 	"strconv"
+	"strings"
 )
 
 // ResetCode 重置所有状态的 [ESC] 状态码
@@ -98,11 +99,13 @@ func CSI(end byte, v ...int) ESC {
 		return ESC("\033[" + string(end))
 	}
 
-	esc := "\033["
+	var esc strings.Builder
+	esc.WriteString("\033[")
 	for _, item := range v {
-		esc += strconv.Itoa(item) + ";"
+		esc.WriteString(strconv.Itoa(item))
+		esc.WriteString(";")
 	}
-	return ESC(esc[:len(esc)-1] + string(end))
+	return ESC(esc.String()[:len(esc.String())-1] + string(end))
 }
 
 // SGR 将几个 SGR 控制符合成一个 ansi 控制符
