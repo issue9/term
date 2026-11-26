@@ -12,12 +12,12 @@ term 包含了终端控制相关功能
 - colors 定义了控制台的彩色字符串输出功能；
 
 ```go
-// 向 stderr 终端输出蓝底红字的字符串："colors"
-colors.Print(colors.Normal, colors.Stdout, colors.Red, colors.Blue, "colors")
+// 向 stdout 终端输出蓝底红字的字符串："colors"
+colors.Print(colors.Normal, colors.Red, colors.Blue, "colors")
 
 // 输出蓝底红字的字符串
 c := colors.New(os.Stdout).
-    colors.Normal, colors.Red, colors.Blue).
+    Color(colors.Normal, colors.Red, colors.Blue).
     Println("colors")
 
 // 输出普通文本，颜色信息会被过滤
