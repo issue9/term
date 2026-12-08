@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2014-2024 caixw
+// SPDX-FileCopyrightText: 2014-2026 caixw
 //
 // SPDX-License-Identifier: MIT
 
@@ -21,7 +21,7 @@ import (
 //
 //	fmt.Fprintf(a, "%v", SGRFBBlue)
 type Writer struct {
-	w errwrap.Writer
+	w errwrap.Writer[io.Writer]
 }
 
 // NewWriter 声明一个 [Writer] 结构体
@@ -29,7 +29,7 @@ func NewWriter(w io.Writer) *Writer {
 	if ww, ok := w.(*Writer); ok {
 		return ww
 	}
-	return &Writer{w: errwrap.Writer{Writer: w}}
+	return &Writer{w: errwrap.Writer[io.Writer]{Writer: w}}
 }
 
 // WriteESC 输出字符串
@@ -38,7 +38,7 @@ func (w *Writer) WriteESC(esc ESC) *Writer { return w.WBytes([]byte(esc)) }
 // Writer 暴露原始的 [io.Writer] 接口
 //
 // 此接口的出错误信息会直接返回，并不会记录在 [Writer.Err] 之中。
-func (w *Writer) Write(bs []byte) (int, error) { return w.w.Write(bs) }
+func (w *Writer) Write(bs []byte) (int, error) { return w.w.Writer.Write(bs) }
 
 // Left 左移 n 个字符光标
 func (w *Writer) Left(n int) *Writer { return w.WriteESC(CUB(n)) }
