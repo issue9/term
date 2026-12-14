@@ -1,8 +1,8 @@
-// SPDX-FileCopyrightText: 2014-2024 caixw
+// SPDX-FileCopyrightText: 2014-2026 caixw
 //
 // SPDX-License-Identifier: MIT
 
-//go:build darwin || dragonfly || freebsd || hurd || linux || netbsd || openbsd
+//go:build aix || darwin || dragonfly || freebsd || hurd || linux || netbsd || openbsd || solaris || zos
 
 package term
 
@@ -15,4 +15,9 @@ func Size(h int) (width, height int, err error) {
 		return 0, 0, err
 	}
 	return int(size.Col), int(size.Row), nil
+}
+
+func IsTerminal(fd int) bool {
+	_, err := unix.IoctlGetTermios(fd, ioctlGetTermios)
+	return err == nil
 }
