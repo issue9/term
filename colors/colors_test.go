@@ -78,8 +78,14 @@ func TestColor_RGB(t *testing.T) {
 func TestIsEnableColor(t *testing.T) {
 	a := assert.New(t, false)
 
-	a.True(IsEnableColor(os.Stderr)).
-		True(IsEnableColor(os.Stdout)).
-		False(IsEnableColor(io.Discard)).
+	a.False(IsEnableColor(io.Discard)).
 		False(IsEnableColor(&bytes.Buffer{}))
+
+	t.Setenv("NO_COLOR", "1")
+	a.False(IsEnableColor(os.Stderr)).
+		False(IsEnableColor(os.Stdout))
+
+	// ci 和模拟终端中始终为 false
+	// a.True(IsEnableColor(os.Stderr)).
+	// True(IsEnableColor(os.Stdout))
 }
