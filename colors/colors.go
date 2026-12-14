@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2014-2024 caixw
+// SPDX-FileCopyrightText: 2014-2026 caixw
 //
 // SPDX-License-Identifier: MIT
 
@@ -17,9 +17,12 @@
 package colors
 
 import (
+	"io"
 	"math"
+	"os"
 	"strconv"
 
+	"github.com/issue9/term/v3"
 	"github.com/issue9/term/v3/ansi"
 )
 
@@ -223,4 +226,23 @@ func sgr(t Type, foreground, background Color) ansi.ESC {
 	codes = append(codes, background.bColorCode()...)
 
 	return ansi.SGR(codes...)
+}
+
+// IsEnableColor 判断 w 是否允许输出带色彩的文字
+//
+// 只有 os.Stderr 和 os.Stdout 且没有设置 NO_COLOR 环境变量的才会返回 true。
+func IsEnableColor(w io.Writer) bool {
+	var f *os.File
+	switch w {
+	case os.Stderr:
+		f = os.Stderr
+	case os.Stdout:
+		f = os.Stdout
+	}
+
+	if f == nil {
+		return false
+	}
+
+	return term.IsTerminal(int(f.Fd())) && os.Getenv("NO_COLOR") == ""
 }

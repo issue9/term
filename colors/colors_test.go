@@ -5,6 +5,9 @@
 package colors
 
 import (
+	"bytes"
+	"io"
+	"os"
 	"testing"
 
 	"github.com/issue9/assert/v6"
@@ -72,4 +75,13 @@ func TestColor_RGB(t *testing.T) {
 	c = RGB(r, g, b)
 	r1, g1, b1 := c.RGB()
 	a.Equal(r1, r).Equal(g1, g).Equal(b1, b)
+}
+
+func TestIsEnableColor(t *testing.T) {
+	a := assert.New(t, false)
+
+	a.True(IsEnableColor(os.Stderr)).
+		True(IsEnableColor(os.Stdout)).
+		False(IsEnableColor(io.Discard)).
+		False(IsEnableColor(&bytes.Buffer{}))
 }
