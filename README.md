@@ -20,7 +20,7 @@ c := colors.New(os.Stdout).
     Color(colors.Normal, colors.Red, colors.Blue).
     Println("colors")
 
-// 输出普通文本，颜色信息会被过滤
+// 输出到文件，颜色信息不会被过滤
 file := os.Create("path/file")
 colors.Fprint(file, colors.Normal, colors.Red, colors.Blue, "colors")
 ```

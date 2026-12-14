@@ -170,7 +170,7 @@ func HEX(hex string) Color {
 
 // RGB 转换成 RGB 三原色
 func (c Color) RGB() (r, g, b uint8) {
-	if c > 0 || c == Default {
+	if c >= 0 || c == Default {
 		panic("这不是 RGB 的颜色标记")
 	}
 

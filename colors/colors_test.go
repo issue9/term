@@ -66,13 +66,11 @@ func TestColor_String(t *testing.T) {
 func TestColor_RGB(t *testing.T) {
 	a := assert.New(t, false)
 
-	c := Red
-	a.Panic(func() {
-		c.RGB()
-	})
+	a.Panic(func() { Red.RGB() })
+	a.Panic(func() { Black.RGB() })
 
 	r, g, b := uint8(100), uint8(200), uint8(95)
-	c = RGB(r, g, b)
+	c := RGB(r, g, b)
 	r1, g1, b1 := c.RGB()
 	a.Equal(r1, r).Equal(g1, g).Equal(b1, b)
 }
